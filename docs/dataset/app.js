@@ -84,7 +84,7 @@ videos.forEach(video => {
   video.addEventListener('waiting', () => {
     if (!playing) return;
     videos.forEach(item => item.pause());
-    status.textContent = 'Buffering…';
+    status.textContent = 'Loading ...';
   });
   video.addEventListener('canplay', () => {
     if (playing && videos.every(item => item.readyState >= 3) && videos.some(item => item.paused)) start();
@@ -145,7 +145,6 @@ function showGrid(recordings) {
 
 async function init() {
   back.href = root;
-  document.querySelector('.project-title').href = new URL('../', root);
   const response = await fetch(new URL('recordings.json', root));
   if (!response.ok) throw new Error('Could not load recordings.');
   const recordings = await response.json();
@@ -179,7 +178,7 @@ async function init() {
   viewer.hidden = false;
   document.querySelector('main').classList.add('recording-view');
   document.querySelector('#properties-title').hidden = false;
-  status.textContent = 'Loading videos…';
+  status.textContent = 'Loading ...';
   videos.forEach((video, index) => { video.src = videoUrl(id, index === 0 ? 'leader' : 'helper'); });
 }
 init().catch(error => { status.textContent = error.message; });
