@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataset · CoLoc</title>
+  <link rel="icon" href="/coloc/static/images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><path d="M9 5V3h12v12h-2M3 8h13v13H3z"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></symbol>
+  </svg>
+  <header class="app-header">
+    <div class="header-content">
+    <a class="project-title" href="/coloc/"><img class="project-logo" src="/coloc/static/images/coloc_logo.png" alt="" width="32" height="32">CoLoc</a>
+    <a id="back" class="icon-button" hidden href="./" aria-label="Back to dataset" title="Back to dataset"><svg aria-hidden="true"><use href="#icon-back"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <div class="page-heading">
+      <button id="copy" class="icon-button" type="button" aria-label="Copy recording ID" data-tooltip="Copy ID" hidden><svg aria-hidden="true"><use href="#icon-copy"/></svg></button>
+      <h1 id="title">Dataset</h1>
+      <p id="status" role="status">Loading recordings…</p>
+    </div>
+    <h2 id="properties-title" hidden>Properties</h2>
+    <div id="grid" class="recording-grid"></div>
+    <section id="viewer" hidden aria-label="Recording viewer">
+      <div class="player">
+      <div class="viewer-grid">
+        <div class="camera-pane"><video id="leader" preload="metadata" muted playsinline aria-label="Leader video"></video></div>
+        <div class="camera-pane"><video id="helper" preload="metadata" muted playsinline aria-label="Helper video"></video></div>
+      </div>
+      <div class="transport">
+        <button id="play" class="icon-button" type="button" aria-label="Play" title="Play" disabled><svg aria-hidden="true"><use href="#icon-play"/></svg></button>
+        <input id="timeline" type="range" min="0" max="0" step="0.1" value="0" aria-label="Shared video timeline" disabled>
+        <output id="time">00:00 / 00:00</output>
+      </div>
+      </div>
+      <aside class="properties" aria-labelledby="properties-title">
+        <table aria-label="Recording properties">
+          <tbody>
+            <tr><th scope="row">duration_s</th><td id="duration-value">—</td></tr>
+            <tr><th scope="row">num_people</th><td>2</td></tr>
+            <tr><th scope="row">annotation_fps</th><td>5</td></tr>
+            <tr><th scope="row">video_width</th><td id="width-value">—</td></tr>
+            <tr><th scope="row">video_height</th><td id="height-value">—</td></tr>
+          </tbody>
+        </table>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
